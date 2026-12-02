@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Design tokens — values taken from the Figma file (sass--Copy-, node 2199:171). */
+@theme {
+  --color-teal-deep: #003030; /* announcement bar */
+  --color-teal: #004145; /* dark sections, tags, footer logo box */
+  --color-mint: #6df9ba; /* primary accent / CTA */
+  --color-mint-soft: #71eebc;
+  --color-mint-pale: #9fefc8;
+  --color-mint-wash: #c9fee5;
+  --color-forest: #0b6b45; /* active progress, icon tiles */
+  --color-forest-ink: #0e6241; /* text on white tags */
+  --color-line: #23cb89; /* demo connector lines */
+  --color-live: #18e50e; /* "connected" dots */
+  --color-btn-ink: #214f44; /* text on mint / white buttons */
+  --color-ink: #14201b; /* section headings on white */
+  --color-muted: #4b5a53; /* body copy on white */
+  --color-body-light: #efefef; /* hero paragraph */
+  --color-divider: #bebebe;
+  --color-rule: #1f4a3b;
+
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-jakarta: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Animated light sweep across text ("One portal.") */
+@keyframes shine {
+  0% {
+    background-position: 120% 0;
+  }
+  60%,
+  100% {
+    background-position: -20% 0;
+  }
+}
+.text-shine {
+  background-image: linear-gradient(105deg, #6df9ba 40%, #e6fff4 50%, #6df9ba 60%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4.5s ease-in-out 1.6s infinite;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Dotted grid used inside the hero dashboard canvas */
+.dot-grid {
+  background-image: radial-gradient(rgba(11, 107, 69, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Data "packets" travelling along SVG connector paths (offset-path set inline). */
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.packet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-rotate: auto;
+  animation: travel var(--dur, 2.4s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shine {
+    animation: none;
+  }
+  .packet {
+    animation: none;
+    display: none;
+  }
+}

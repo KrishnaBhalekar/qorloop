@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="2433" height="2003" viewBox="0 0 2433 2003" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 37" filter="url(#filter0_f_0_21)">
+<g clip-path="url(#clip0_0_21)">
+<rect x="176" y="176" width="2081" height="1651" rx="20" fill="#004145"/>
+<g id="Vector 2">
+</g>
+<g id="Vector 3">
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_21" x="0" y="0" width="2433" height="2003" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="88" result="effect1_foregroundBlur_0_21"/>
+</filter>
+<clipPath id="clip0_0_21">
+<rect x="176" y="176" width="2081" height="1651" rx="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>
