@@ -171,8 +171,8 @@ function Connector({ d, show, delay = 0, packets = true }: { d: string; show: bo
   );
 }
 
-/** Central Qorloop hub tile (Figma 2199:731) */
-function Hub({ x = 465, y = 231.5, pulse }: { x?: number; y?: number; pulse?: boolean }) {
+/** Central Qorloop hub tile (Figma 2199:731). Its pulse ring always runs, even while the demo is paused. */
+function Hub({ x = 465, y = 231.5 }: { x?: number; y?: number }) {
   return (
     <motion.div
       className="absolute flex h-[100px] w-[105px] items-center justify-center rounded-[12px] border-4 border-forest bg-gradient-to-b from-white to-[#ceffec] drop-shadow-[0_0_5px_rgba(11,107,69,0.87)]"
@@ -181,7 +181,7 @@ function Hub({ x = 465, y = 231.5, pulse }: { x?: number; y?: number; pulse?: bo
       animate={{ transform: "scale(1)", opacity: 1 }}
       transition={{ duration: 0.6, ease: EASE }}
     >
-      {pulse && <span className="animate-ring absolute inset-[-4px] rounded-[12px] border-4 border-forest" />}
+      <span data-always className="animate-ring absolute inset-[-4px] rounded-[12px] border-4 border-forest" />
       <Image src="/figma/hero/q-tile.png" alt="Qorloop" width={52} height={51} />
     </motion.div>
   );
@@ -268,7 +268,7 @@ function ConnectScene() {
         />
       ))}
 
-      <Hub pulse={step >= 4} />
+      <Hub />
       <p className="absolute w-[160px] -translate-x-1/2 text-center text-xs font-medium text-black" style={{ left: 517, top: 349 }}>
         <motion.span
           key={connected}
@@ -522,7 +522,7 @@ function StockScene() {
       </motion.div>
 
       <Connector d={`M411 ${HUB_C.y} C 440 ${HUB_C.y}, 440 ${HUB_C.y}, 465 ${HUB_C.y}`} show={step >= 4} packets={false} />
-      <Hub pulse={step >= 4 && step < 7} />
+      <Hub />
       <p className="absolute w-[180px] -translate-x-1/2 text-center text-xs font-medium text-black" style={{ left: 517, top: 349 }}>
         {step >= 7 ? "All channels in sync" : step >= 4 ? "Syncing…" : "Ready to publish"}
       </p>
@@ -696,7 +696,7 @@ const SCENES = [ConnectScene, OrderScene, StockScene, AnalyticsScene];
 /* Player shell                                                         */
 /* ------------------------------------------------------------------ */
 
-export function HeroDemo() {
+export function HeroDemo({ onPausedChange }: { onPausedChange?: (paused: boolean) => void } = {}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -749,10 +749,15 @@ export function HeroDemo() {
   useEffect(() => {
     const el = wrapRef.current?.closest("#hero-demo") ?? canvasRef.current;
     if (!el) return;
-    const all = el.getAnimations({ subtree: true });
+    // [data-always] elements (the hub's pulse ring) keep running while paused.
+    const all = el
+      .getAnimations({ subtree: true })
+      .filter((a) => !((a.effect as KeyframeEffect | null)?.target as Element | null)?.closest("[data-always]"));
     if (paused) all.forEach((a) => a.playState === "running" && a.pause());
     else all.forEach((a) => a.playState === "paused" && a.play());
-  }, [paused]);
+    el.toggleAttribute("data-paused", paused); // CSS safety net for animations that start while paused
+    onPausedChange?.(paused); // lets the hero switch off its 3D tilt + spotlight too
+  }, [paused, onPausedChange]);
 
   const go = (i: number) => {
     anim.current?.stop();

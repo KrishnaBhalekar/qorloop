@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { EASE } from "./motion";
 import { PrimaryButton, SecondaryButton } from "./ui";
 import { HeroDemo } from "./HeroDemo";
@@ -141,9 +141,8 @@ function FloatingChips() {
 export function Hero() {
   const demoRef = useRef<HTMLDivElement>(null);
 
-  // 1) Scroll-linked tilt: dashboard starts tilted back and flattens as it scrolls into view.
+  // 1) Dashboard grows slightly and rises as it scrolls into view (flat: no 3D tilt).
   const { scrollYProgress } = useScroll({ target: demoRef, offset: ["start 1.15", "start 0.75"] });
-  const scrollTilt = useTransform(scrollYProgress, [0, 1], [22, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
@@ -152,12 +151,10 @@ export function Hero() {
   const copyY = useTransform(scrollY, [0, 600], [0, -70]);
   const copyOpacity = useTransform(scrollY, [0, 520], [1, 0.35]);
 
-  // 3) Mouse tilt + spotlight on the dashboard (springy, subtle).
+  // 3) Soft cursor spotlight on the dashboard (no tilt). Switched off while the demo is paused.
+  const pausedRef = useRef(false);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [3, -3]), { stiffness: 120, damping: 18 });
-  const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-4, 4]), { stiffness: 120, damping: 18 });
-  const rotateX = useTransform(() => scrollTilt.get() + tiltX.get());
   const glowX = useTransform(mx, [-0.5, 0.5], ["0%", "100%"]);
   const glowY = useTransform(my, [-0.5, 0.5], ["0%", "100%"]);
   const glowOpacity = useSpring(0, { stiffness: 120, damping: 20 });
@@ -165,18 +162,22 @@ export function Hero() {
     () => `radial-gradient(520px circle at ${glowX.get()} ${glowY.get()}, rgba(109,249,186,0.18), transparent 60%)`,
   );
 
+  const onPausedChange = useCallback(
+    (p: boolean) => {
+      pausedRef.current = p;
+      if (p) glowOpacity.set(0);
+    },
+    [glowOpacity],
+  );
+
   const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (pausedRef.current || window.matchMedia("(pointer: coarse)").matches) return;
     const r = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
     glowOpacity.set(1);
   };
-  const onLeave = () => {
-    mx.set(0);
-    my.set(0);
-    glowOpacity.set(0);
-  };
+  const onLeave = () => glowOpacity.set(0);
 
   return (
     <section className="relative z-10 px-4 pt-10 lg:pt-[51px]">
@@ -241,18 +242,18 @@ export function Hero() {
         id="hero-demo"
         onMouseMove={onMove}
         onMouseLeave={onLeave}
-        className="relative mx-auto mt-[38px] max-w-[1054px] [perspective:1400px]"
+        className="relative mx-auto mt-[38px] max-w-[1054px]"
       >
         {/* soft dark shadow ellipse under the window (Figma Ellipse 17) */}
         <div aria-hidden className="absolute -bottom-6 left-1/2 h-14 w-[86%] -translate-x-1/2 rounded-[50%] bg-[#01494a] opacity-60 blur-[40px]" />
         <motion.div
-          style={{ rotateX, rotateY: tiltY, scale, y, transformOrigin: "50% 0%" }}
+          style={{ scale, y, transformOrigin: "50% 0%" }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, ease: EASE, delay: 0.9 }}
           className="relative"
         >
-          <HeroDemo />
+          <HeroDemo onPausedChange={onPausedChange} />
           {/* cursor spotlight */}
           <motion.div
             aria-hidden

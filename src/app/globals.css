@@ -168,6 +168,13 @@ body {
   );
 }
 
+/* Hero demo paused: hold every CSS animation inside it, including ones that mount while paused. */
+#hero-demo[data-paused] *:not([data-always]),
+#hero-demo[data-paused] *:not([data-always])::before,
+#hero-demo[data-paused] *:not([data-always])::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .text-shine,
   .animate-drift,
