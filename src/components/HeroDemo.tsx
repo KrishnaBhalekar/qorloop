@@ -1,7 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type AnimationPlaybackControls,
+} from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { EASE } from "./motion";
 
@@ -104,13 +113,7 @@ function Hub({ x = 465, y = 231.5, pulse }: { x?: number; y?: number; pulse?: bo
       animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: 0.6, ease: EASE }}
     >
-      {pulse && (
-        <motion.span
-          className="absolute inset-[-4px] rounded-[12px] border-4 border-forest"
-          animate={{ scale: [1, 1.25], opacity: [0.6, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
-        />
-      )}
+      {pulse && <span className="animate-ring absolute inset-[-4px] rounded-[12px] border-4 border-forest" />}
       <Image src="/figma/hero/q-tile.png" alt="Qorloop" width={52} height={51} />
     </motion.div>
   );
@@ -648,8 +651,13 @@ export function HeroDemo() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [runId, setRunId] = useState(0); // remounts the scene when replaying the same tab
+
+  // Progress of the active tab (0 → 1) lives in a MotionValue: the bar updates straight
+  // on the GPU-friendly transform, and React only re-renders when the tab changes.
+  const progress = useMotionValue(0);
+  const barX = useTransform(progress, (p) => `${(p - 1) * 100}%`);
+  const anim = useRef<AnimationPlaybackControls | null>(null);
 
   useLayoutEffect(() => {
     const el = wrapRef.current;
@@ -661,31 +669,30 @@ export function HeroDemo() {
 
   const playing = inView && !paused && !reduce;
 
-  const progRef = useRef(0);
+  // New tab → restart its bar. A layout effect runs after the commit and before paint, so the
+  // tab that just finished keeps its full bar rather than flashing empty and refilling.
+  useLayoutEffect(() => {
+    progress.set(reduce ? 1 : 0);
+  }, [runId, reduce, progress]);
 
+  // Fill the active bar over the remaining scene time; resumes where it left off after a pause.
   useEffect(() => {
     if (!playing) return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      progRef.current += (now - last) / SCENE_MS;
-      last = now;
-      if (progRef.current >= 1) {
-        progRef.current = 0;
+    const remaining = Math.max(0, 1 - progress.get());
+    anim.current = animate(progress, 1, {
+      duration: (remaining * SCENE_MS) / 1000,
+      ease: "linear",
+      onComplete: () => {
         setActive((a) => (a + 1) % TABS.length);
         setRunId((r) => r + 1);
-      }
-      setProgress(progRef.current);
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [playing]);
+      },
+    });
+    return () => anim.current?.stop();
+  }, [playing, runId, progress]);
 
   const go = (i: number) => {
-    progRef.current = 0;
+    anim.current?.stop();
     setActive(i);
-    setProgress(0);
     setRunId((r) => r + 1);
   };
 
@@ -745,9 +752,9 @@ export function HeroDemo() {
               <button key={t} onClick={() => go(i)} className="flex w-[208.44px] flex-col gap-[7px] text-left">
                 <span className="relative h-[5px] w-full overflow-hidden rounded-[64px] bg-[#cfcfcf]">
                   {/* finished tabs stay full; the active tab fills; upcoming tabs are empty */}
-                  <span
-                    className={`absolute inset-y-0 left-0 rounded-[64px] bg-forest ${i < active ? "transition-[width] duration-500 ease-out" : ""}`}
-                    style={{ width: i < active ? "100%" : i === active ? `${(reduce ? 1 : progress) * 100}%` : "0%" }}
+                  <motion.span
+                    className={`absolute inset-0 rounded-[64px] bg-forest ${i < active ? "transition-transform duration-500 ease-out" : ""}`}
+                    style={{ x: i === active ? barX : i < active ? "0%" : "-100%" }}
                   />
                 </span>
                 <span className={`text-xs font-semibold transition-colors ${i <= active ? "text-black" : "text-[#767676]"}`}>

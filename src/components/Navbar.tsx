@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useState } from "react";
 import { PrimaryButton, cx } from "./ui";
 import { EASE } from "./motion";
@@ -47,21 +47,31 @@ function Logo() {
 }
 
 export function Navbar() {
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 60));
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const next = y > 60;
+    if (next !== scrolled) setScrolled(next);
+  });
+  // thin mint reading-progress line along the top edge
+  const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 40, restDelta: 0.001 });
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-3 lg:px-[46px] lg:pt-[23px]">
+      <motion.div
+        aria-hidden
+        style={{ scaleX: progress }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-mint via-mint-soft to-line"
+      />
       <motion.nav
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: EASE }}
         className={cx(
-          "mx-auto flex max-w-[1347px] items-center justify-between rounded-2xl transition-[background-color,box-shadow,padding,backdrop-filter] duration-500",
+          "mx-auto flex max-w-[1347px] items-center justify-between rounded-2xl transition-[background-color,box-shadow,padding] duration-500",
           scrolled
-            ? "bg-teal/80 px-4 py-2 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)] ring-1 ring-white/10 backdrop-blur-xl"
+            ? "bg-teal/90 px-4 py-2 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)] ring-1 ring-white/10 backdrop-blur-md"
             : "bg-transparent px-0 py-0",
         )}
       >

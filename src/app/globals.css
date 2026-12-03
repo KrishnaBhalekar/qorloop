@@ -77,8 +77,105 @@ body {
   animation-delay: var(--delay, 0s);
 }
 
+/*
+ * Always-on ambient loops. These run as CSS transform/opacity animations so the
+ * browser compositor handles them on the GPU, with no JavaScript per frame.
+ */
+
+/* Grubtech-style slow background drift (hero waves, glow orbs). */
+@keyframes drift {
+  to {
+    transform: translate3d(-36px, 20px, 0) scale(1.05);
+  }
+}
+.animate-drift {
+  animation: drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes orb {
+  to {
+    transform: translate3d(60px, 40px, 0) scale(1.08);
+  }
+}
+.animate-orb {
+  animation: orb 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Gentle vertical float (hero chips, ecosystem cards). */
+@keyframes float-y {
+  50% {
+    transform: translate3d(0, var(--float, -8px), 0);
+  }
+}
+.animate-float {
+  animation: float-y var(--float-dur, 5s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+/* Side-to-side nudge for the ERP flow arrows. */
+@keyframes nudge {
+  25% {
+    transform: translate3d(4px, 0, 0);
+  }
+  75% {
+    transform: translate3d(-4px, 0, 0);
+  }
+}
+.animate-nudge {
+  animation: nudge 2.4s ease-in-out infinite;
+}
+
+/* Expanding ring around the hero hub tile. */
+@keyframes ring {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+.animate-ring {
+  animation: ring 1.6s ease-out infinite;
+}
+
+/* ERP → Qorloop → Marketplaces: each node lights up in turn, like data passing through. */
+@keyframes node-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 0;
+  }
+}
+.animate-node-glow {
+  animation: node-glow 3.6s ease-in-out infinite;
+}
+
+/* Cursor spotlight on cards: --mx / --my are set on the card by a mousemove handler. */
+.spotlight {
+  background: radial-gradient(
+    var(--spot-size, 380px) circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-color, rgba(109, 249, 186, 0.22)),
+    transparent 65%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .text-shine {
+  .text-shine,
+  .animate-drift,
+  .animate-orb,
+  .animate-float,
+  .animate-nudge,
+  .animate-ring,
+  .animate-node-glow {
     animation: none;
   }
   .packet {

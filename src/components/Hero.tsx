@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { EASE } from "./motion";
+import { EASE, Magnetic } from "./motion";
 import { PrimaryButton, SecondaryButton } from "./ui";
 import { HeroDemo } from "./HeroDemo";
 
@@ -35,14 +35,10 @@ export function HeroBackground() {
         style={{ y: waveY }}
         className="absolute top-[44px] left-1/2 h-[1269px] w-[max(1666px,116%)] -translate-x-1/2"
       >
-        {/* slow "breathing" of the light waves */}
-        <motion.div
-          className="absolute inset-0"
-          animate={{ scale: [1, 1.04, 1], x: [0, -18, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        >
+        {/* slow drift of the light waves (CSS, runs on the GPU) */}
+        <div className="animate-drift absolute inset-0">
           <Image src="/figma/hero/bg-frame187.png" alt="" fill priority sizes="1666px" className="object-cover" />
-        </motion.div>
+        </div>
       </motion.div>
       {/* white fade behind the lower half of the dashboard (Figma Frame 189 / Ellipse 15) */}
       <div className="absolute inset-x-0 bottom-0 h-[240px] bg-gradient-to-b from-transparent via-white/75 to-white" />
@@ -91,13 +87,12 @@ function Chip({
       animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
       transition={{ duration: 0.9, ease: EASE, delay }}
     >
-      <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: floatDelay }}
-        className="flex items-center gap-3 rounded-2xl border border-white/70 bg-white/85 py-2.5 pr-4 pl-2.5 shadow-[0_18px_40px_-14px_rgba(0,48,48,0.45)] backdrop-blur-md"
+      <div
+        style={{ ["--float" as string]: "-10px", ["--float-delay" as string]: `${-floatDelay}s` }}
+        className="animate-float flex items-center gap-3 rounded-2xl border border-white/70 bg-white/95 py-2.5 pr-4 pl-2.5 shadow-[0_18px_40px_-14px_rgba(0,48,48,0.45)]"
       >
         {children}
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -229,8 +224,12 @@ export function Hero() {
         </motion.p>
 
         <motion.div {...fadeUp(0.9)} className="mt-[41px] flex flex-wrap items-center justify-center gap-[26px]">
-          <PrimaryButton />
-          <SecondaryButton href="#how">See how it works</SecondaryButton>
+          <Magnetic>
+            <PrimaryButton />
+          </Magnetic>
+          <Magnetic>
+            <SecondaryButton href="#how">See how it works</SecondaryButton>
+          </Magnetic>
         </motion.div>
 
         <motion.p {...fadeUp(1.05)} className="mt-[22px] text-sm font-semibold text-white">

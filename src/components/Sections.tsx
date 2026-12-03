@@ -3,7 +3,22 @@
 import Image from "next/image";
 import { animate, motion, useInView, useScroll, useTransform } from "motion/react";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Reveal, Stagger, StaggerItem, itemFromLeft, itemFromRight, itemScale, EASE } from "./motion";
+import {
+  EASE,
+  ImageReveal,
+  Magnetic,
+  Reveal,
+  ScalePanel,
+  SplitWords,
+  Spotlight,
+  Stagger,
+  StaggerItem,
+  itemFromLeft,
+  itemFromRight,
+  itemScale,
+  passThrough,
+  trackSpotlight,
+} from "./motion";
 import { CheckLine, Feature, IconTile, PrimaryButton, SectionHeading, SectionTag, cx } from "./ui";
 
 /* ------------------------------------------------------------------ */
@@ -36,11 +51,11 @@ function Header({
       <StaggerItem>
         <SectionTag tone={tone === "dark" ? "dark" : "light"}>{tag}</SectionTag>
       </StaggerItem>
-      <StaggerItem className="w-full" >
-        <div style={{ marginTop: gapTag }} className="mx-auto" >
-          <SectionHeading tone={tone} className="mx-auto" >
+      <StaggerItem className="w-full" variants={passThrough}>
+        <div style={{ marginTop: gapTag }} className="mx-auto">
+          <SectionHeading tone={tone} className="mx-auto">
             <span className="mx-auto block" style={{ maxWidth: titleMax }}>
-              {title}
+              <SplitWords text={title} />
             </span>
           </SectionHeading>
         </div>
@@ -61,18 +76,19 @@ function Header({
   );
 }
 
-/** Product screenshot that scales + un-blurs in when scrolled into view. */
-function ParallaxShot({ children, className }: { children: React.ReactNode; className?: string }) {
+/** Soft mint glow orbs drifting behind dark-panel content (reference: blurred glow orbs + drift). */
+function GlowOrbs() {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, scale: 0.94, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 1, ease: EASE }}
-    >
-      {children}
-    </motion.div>
+    <>
+      <span
+        aria-hidden
+        className="animate-orb pointer-events-none absolute -top-[260px] -left-[220px] -z-10 size-[640px] rounded-full [background:radial-gradient(closest-side,rgba(109,249,186,0.16),transparent)]"
+      />
+      <span
+        aria-hidden
+        className="animate-orb pointer-events-none absolute -right-[240px] -bottom-[280px] -z-10 size-[700px] rounded-full [animation-delay:-11s] [background:radial-gradient(closest-side,rgba(109,249,186,0.12),transparent)]"
+      />
+    </>
   );
 }
 
@@ -91,10 +107,10 @@ export function LiveOrders() {
         textMax={558}
       />
 
-      <div className="relative mx-auto mt-[25px] max-w-[1340px] overflow-hidden rounded-[14px] border border-[#dfdfdf] bg-teal min-[1380px]:h-[492px]">
-        <ParallaxShot className="relative aspect-[718/492] w-full min-[1380px]:absolute min-[1380px]:top-0 min-[1380px]:left-[0.52%] min-[1380px]:h-full min-[1380px]:w-[53.59%]">
+      <ScalePanel className="relative mx-auto mt-[25px] max-w-[1340px] overflow-hidden rounded-[14px] border border-[#dfdfdf] bg-teal min-[1380px]:h-[492px]">
+        <ImageReveal className="relative aspect-[718/492] w-full min-[1380px]:absolute min-[1380px]:top-0 min-[1380px]:left-[0.52%] min-[1380px]:h-full min-[1380px]:w-[53.59%]">
           <Image src="/figma/orders/queue.png" alt="Live order queue in Qorloop" fill sizes="(min-width:1280px) 720px, 100vw" className="object-contain" />
-        </ParallaxShot>
+        </ImageReveal>
 
         <Stagger className="grid gap-6 p-6 sm:grid-cols-2 min-[1380px]:absolute min-[1380px]:inset-0 min-[1380px]:block min-[1380px]:p-0" stagger={0.15}>
           <div className="flex flex-col gap-6 min-[1380px]:absolute min-[1380px]:top-[44px] min-[1380px]:left-[59.7%] min-[1380px]:gap-[148px]">
@@ -114,7 +130,7 @@ export function LiveOrders() {
             </StaggerItem>
           </div>
         </Stagger>
-      </div>
+      </ScalePanel>
 
       <Reveal className="mt-[46px]" y={12}>
         <CheckLine>Fewer missed orders. Faster handling. Less stress at peak hours.</CheckLine>
@@ -130,7 +146,8 @@ export function LiveOrders() {
 export function StockPrice() {
   return (
     <section id="stock" className="scroll-mt-28 px-0 pt-[52px] sm:px-2">
-      <div className="relative mx-auto max-w-[1451px] overflow-hidden rounded-[20px] bg-teal px-4 pt-[69px] pb-[132px]">
+      <ScalePanel className="relative mx-auto max-w-[1451px] overflow-hidden rounded-[20px] bg-teal px-4 pt-[69px] pb-[132px]">
+        <GlowOrbs />
         <Header
           tone="light"
           tag="02 / STOCK & PRICE CONTROL"
@@ -152,14 +169,14 @@ export function StockPrice() {
             </StaggerItem>
           </Stagger>
 
-          <ParallaxShot className="relative aspect-[668/581] w-full max-w-[668px] shrink-0 overflow-hidden rounded-[14px] border border-[#dfdfdf] bg-gradient-to-b from-[#3e8d92] to-[#6c726f]">
+          <ImageReveal className="relative aspect-[668/581] w-full max-w-[668px] shrink-0 overflow-hidden rounded-[14px] border border-[#dfdfdf] bg-gradient-to-b from-[#3e8d92] to-[#6c726f]">
             <div className="absolute top-[1.63%] left-[-0.11%] h-[98.43%] w-[98.88%]">
               <Image src="/figma/stock/inventory-bg.png" alt="" fill sizes="668px" />
             </div>
             <div className="absolute top-[1.56%] left-[0.36%] h-[98.26%] w-[98.3%]">
               <Image src="/figma/stock/inventory.png" alt="Inventory and pricing dashboard" fill sizes="(min-width:768px) 668px, 100vw" />
             </div>
-          </ParallaxShot>
+          </ImageReveal>
 
           <Stagger className="grid w-full gap-6 sm:grid-cols-2 min-[1380px]:flex min-[1380px]:w-[288px] min-[1380px]:shrink-0 min-[1380px]:flex-col min-[1380px]:gap-[210px]" stagger={0.2}>
             <StaggerItem variants={itemFromRight}>
@@ -173,7 +190,7 @@ export function StockPrice() {
 
         {/* Figma keeps this line transparent (2199:422) — kept for screen readers only. */}
         <p className="sr-only">Fewer out-of-stock cancellations. Hours saved every week.</p>
-      </div>
+      </ScalePanel>
     </section>
   );
 }
@@ -202,10 +219,10 @@ export function Analytics() {
         textClass="!text-black"
       />
 
-      <div className="relative mx-auto mt-[42px] max-w-[1341px] overflow-hidden rounded-[14px] bg-teal min-[1380px]:h-[619px]">
-        <ParallaxShot className="relative m-3 aspect-[695/592] min-[1380px]:absolute min-[1380px]:top-[2.13%] min-[1380px]:left-[1.3%] min-[1380px]:m-0 min-[1380px]:h-[95.66%] min-[1380px]:w-[51.86%] min-[1380px]:aspect-auto">
+      <ScalePanel className="relative mx-auto mt-[42px] max-w-[1341px] overflow-hidden rounded-[14px] bg-teal min-[1380px]:h-[619px]">
+        <ImageReveal className="relative m-3 aspect-[695/592] min-[1380px]:absolute min-[1380px]:top-[2.13%] min-[1380px]:left-[1.3%] min-[1380px]:m-0 min-[1380px]:h-[95.66%] min-[1380px]:w-[51.86%] min-[1380px]:aspect-auto">
           <Image src="/figma/analytics/sales.png" alt="Sales performance dashboard" fill sizes="(min-width:1280px) 700px, 100vw" className="rounded-[10px]" />
-        </ParallaxShot>
+        </ImageReveal>
 
         <Stagger className="grid gap-6 p-6 sm:grid-cols-2 min-[1380px]:absolute min-[1380px]:inset-0 min-[1380px]:block min-[1380px]:p-0" stagger={0.12}>
           <StaggerItem variants={itemFromRight} className="min-[1380px]:absolute min-[1380px]:top-[58px] min-[1380px]:left-[56.67%]">
@@ -223,7 +240,7 @@ export function Analytics() {
             </StaggerItem>
           ))}
         </Stagger>
-      </div>
+      </ScalePanel>
 
       <Reveal className="mt-8" y={12}>
         <CheckLine>Decision based on data, not guesswork.</CheckLine>
@@ -241,14 +258,11 @@ const glassCard =
 
 function FlowArrows() {
   return (
-    <motion.span
-      aria-hidden
-      className="block size-[38px] shrink-0 rotate-90 sm:rotate-0"
-      animate={{ x: [0, 4, 0, -4, 0] }}
-      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-    >
-      <Image src="/figma/erp/arrows.svg" alt="" width={38} height={38} />
-    </motion.span>
+    <span aria-hidden className="block size-[38px] shrink-0 rotate-90 sm:rotate-0">
+      <span className="animate-nudge block">
+        <Image src="/figma/erp/arrows.svg" alt="" width={38} height={38} />
+      </span>
+    </span>
   );
 }
 
@@ -269,7 +283,8 @@ const ERP_FEATURES = [
 export function Erp() {
   return (
     <section id="erp" className="scroll-mt-28 px-0 pt-24 sm:px-2 lg:pt-[97px]">
-      <div className="relative mx-auto max-w-[1447px] overflow-hidden rounded-[20px] bg-teal px-4 pt-[71px] pb-16">
+      <ScalePanel className="relative mx-auto max-w-[1447px] overflow-hidden rounded-[20px] bg-teal px-4 pt-[71px] pb-16">
+        <GlowOrbs />
         <Header
           tone="light"
           tag="CONNECTED OPERATIONS"
@@ -285,9 +300,19 @@ export function Erp() {
           {ERP_NODES.map((n, i) => (
             <div key={n.title} className="contents">
               <StaggerItem variants={itemScale}>
-                <div className={cx(glassCard, "group flex size-[220px] flex-col items-center justify-center gap-10 transition-transform duration-500 hover:-translate-y-1.5 lg:size-[243px]")}>
-                  <IconTile src={n.icon} size={n.size} />
-                  <div className="flex flex-col items-center gap-3 text-center text-white">
+                <div
+                  onMouseMove={trackSpotlight}
+                  className={cx(glassCard, "group flex size-[220px] flex-col items-center justify-center gap-10 transition-transform duration-500 hover:-translate-y-1.5 lg:size-[243px]")}
+                >
+                  {/* data "passes through" each node in turn: ERP → Qorloop → Marketplaces */}
+                  <span
+                    aria-hidden
+                    className="animate-node-glow pointer-events-none absolute inset-0 rounded-[9px] opacity-0 shadow-[inset_0_0_0_2px_rgba(109,249,186,0.9),inset_0_0_42px_rgba(109,249,186,0.35)]"
+                    style={{ animationDelay: `${i * 0.6}s` }}
+                  />
+                  <Spotlight color="rgba(109,249,186,0.2)" size={260} />
+                  <IconTile src={n.icon} size={n.size} className="relative" />
+                  <div className="relative flex flex-col items-center gap-3 text-center text-white">
                     <p className="font-heading text-[23px] font-extrabold">{n.title}</p>
                     <p className="font-heading text-base font-medium whitespace-nowrap">{n.sub}</p>
                   </div>
@@ -321,7 +346,7 @@ export function Erp() {
             One connected system from your stockroom to every customer&apos;s screen.
           </p>
         </Reveal>
-      </div>
+      </ScalePanel>
     </section>
   );
 }
@@ -348,9 +373,12 @@ function StepNumber({ n }: { n: number }) {
 
 function InfoCard({ top, title, text, gap = 8 }: { top: React.ReactNode; title: string; text: string; gap?: number }) {
   return (
-    <div className="group relative flex h-[284px] w-full flex-col justify-center overflow-hidden rounded-[20px] border border-teal bg-white px-3 transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-2 hover:shadow-[0_24px_50px_-20px_rgba(0,65,69,0.45)]">
-      {/* mint glow that follows on hover */}
-      <span className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-mint/0 blur-3xl transition-colors duration-500 group-hover:bg-mint/40" />
+    <div
+      onMouseMove={trackSpotlight}
+      className="group relative flex h-[284px] w-full flex-col justify-center overflow-hidden rounded-[20px] border border-teal bg-white px-3 transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-2 hover:shadow-[0_24px_50px_-20px_rgba(0,65,69,0.45)]"
+    >
+      {/* mint glow that follows the cursor */}
+      <Spotlight color="rgba(109,249,186,0.32)" />
       <div className="relative mx-auto flex w-full max-w-[388px] flex-col gap-[70px]">
         {top}
         <div className="flex flex-col" style={{ gap }}>
@@ -404,7 +432,8 @@ const ECO = [
 export function Ecosystem() {
   return (
     <section className="px-0 pt-24 sm:px-2 lg:pt-[117px]">
-      <div className="relative mx-auto max-w-[1447px] overflow-hidden rounded-[20px] bg-teal px-4 pt-[71px] pb-16 lg:pb-[70px]">
+      <ScalePanel className="relative mx-auto max-w-[1447px] overflow-hidden rounded-[20px] bg-teal px-4 pt-[71px] pb-16 lg:pb-[70px]">
+        <GlowOrbs />
         <Header
           tone="light"
           tag="ONE CONNECTED ECOSYSTEM"
@@ -418,21 +447,22 @@ export function Ecosystem() {
         <Stagger className="mx-auto mt-14 grid max-w-[1224px] grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 lg:mt-[60px] lg:grid-cols-4 lg:gap-[84px]" stagger={0.12}>
           {ECO.map((c, i) => (
             <StaggerItem key={c.title} variants={itemScale}>
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: i * 0.5 }}
-                className={cx(glassCard, "group flex h-[216px] w-[243px] flex-col items-center justify-center gap-10 transition-shadow duration-500 hover:shadow-[0_0_40px_-6px_rgba(109,249,186,0.6)]")}
+              <div
+                onMouseMove={trackSpotlight}
+                style={{ ["--float" as string]: "-6px", ["--float-dur" as string]: "4s", ["--float-delay" as string]: `${i * -0.9}s` }}
+                className={cx(glassCard, "animate-float group flex h-[216px] w-[243px] flex-col items-center justify-center gap-10 transition-shadow duration-500 hover:shadow-[0_0_40px_-6px_rgba(109,249,186,0.6)]")}
               >
-                <IconTile src={c.icon} size={c.size} />
-                <p className="font-heading text-xl font-extrabold whitespace-nowrap text-white">{c.title}</p>
-              </motion.div>
+                <Spotlight color="rgba(109,249,186,0.2)" size={260} />
+                <IconTile src={c.icon} size={c.size} className="relative" />
+                <p className="relative font-heading text-xl font-extrabold whitespace-nowrap text-white">{c.title}</p>
+              </div>
             </StaggerItem>
           ))}
         </Stagger>
         <Reveal className="mt-14 lg:mt-[62px]" y={10}>
           <p className="text-center text-sm font-medium text-white">More platforms coming soon.</p>
         </Reveal>
-      </div>
+      </ScalePanel>
     </section>
   );
 }
@@ -481,35 +511,41 @@ export function Cta() {
 
   return (
     <section id="demo" className="scroll-mt-28 px-0 pt-24 sm:px-2 lg:pt-[154px]">
-      <div ref={ref} className="relative mx-auto flex min-h-[582px] max-w-[1445px] items-center justify-center overflow-hidden rounded-[20px] bg-teal px-4 py-20">
-        <motion.div aria-hidden style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
-          <Image src="/figma/cta/bg.png" alt="" fill sizes="1445px" className="object-cover" />
-        </motion.div>
-        <Stagger className="relative flex max-w-[778px] flex-col items-center text-center" stagger={0.12}>
-          <StaggerItem>
-            <SectionTag tone="light">YOUR NEXT SHIFT STARTS HERE</SectionTag>
-          </StaggerItem>
-          <StaggerItem className="mt-[33px]">
-            <SectionHeading tone="light" className="mx-auto max-w-[681px]">
-              Run every marketplace from one screen.
-            </SectionHeading>
-          </StaggerItem>
-          <StaggerItem className="mt-[23px]">
-            <p className="max-w-[609px] font-jakarta text-[17px] leading-[28.5px] text-white sm:text-[19px]">
-              See how Qorloop can bring your orders, stock, prices and reports together in one connected portal.
-            </p>
-          </StaggerItem>
-          <StaggerItem className="mt-[47px] flex flex-wrap items-center justify-center gap-3">
-            <PrimaryButton className="!text-black" />
-            <a
-              href="https://wa.me/"
-              className="inline-flex h-12 w-[206px] items-center justify-center rounded-[10px] border border-teal bg-white font-jakarta text-sm font-bold text-teal transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(255,255,255,0.6)]"
-            >
-              Contact us on Whatsapp
-            </a>
-          </StaggerItem>
-        </Stagger>
-      </div>
+      <ScalePanel className="mx-auto max-w-[1445px]" from={0.92}>
+        <div ref={ref} className="relative flex min-h-[582px] items-center justify-center overflow-hidden rounded-[20px] bg-teal px-4 py-20">
+          <motion.div aria-hidden style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
+            <Image src="/figma/cta/bg.png" alt="" fill sizes="1445px" className="object-cover" />
+          </motion.div>
+          <Stagger className="relative flex max-w-[778px] flex-col items-center text-center" stagger={0.12}>
+            <StaggerItem>
+              <SectionTag tone="light">YOUR NEXT SHIFT STARTS HERE</SectionTag>
+            </StaggerItem>
+            <StaggerItem className="mt-[33px]" variants={passThrough}>
+              <SectionHeading tone="light" className="mx-auto max-w-[681px]">
+                <SplitWords text="Run every marketplace from one screen." />
+              </SectionHeading>
+            </StaggerItem>
+            <StaggerItem className="mt-[23px]">
+              <p className="max-w-[609px] font-jakarta text-[17px] leading-[28.5px] text-white sm:text-[19px]">
+                See how Qorloop can bring your orders, stock, prices and reports together in one connected portal.
+              </p>
+            </StaggerItem>
+            <StaggerItem className="mt-[47px] flex flex-wrap items-center justify-center gap-3">
+              <Magnetic>
+                <PrimaryButton className="!text-black" />
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href="https://wa.me/"
+                  className="inline-flex h-12 w-[206px] items-center justify-center rounded-[10px] border border-teal bg-white font-jakarta text-sm font-bold text-teal transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(255,255,255,0.6)]"
+                >
+                  Contact us on Whatsapp
+                </a>
+              </Magnetic>
+            </StaggerItem>
+          </Stagger>
+        </div>
+      </ScalePanel>
     </section>
   );
 }
