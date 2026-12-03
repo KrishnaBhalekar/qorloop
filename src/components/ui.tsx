@@ -12,7 +12,7 @@ function Arrow() {
       alt=""
       width={16}
       height={16}
-      className="transition-transform duration-300 group-hover:translate-x-1"
+      className="transition-transform duration-300 group-hover:translate-x-0.5"
     />
   );
 }
@@ -32,7 +32,7 @@ export function PrimaryButton({
       href={href}
       className={cx(
         "group relative inline-flex h-12 min-w-[154px] items-center justify-center gap-2 overflow-hidden rounded-[10px] border-b border-white bg-mint px-4 text-sm font-semibold text-btn-ink",
-        "transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-8px_rgba(109,249,186,0.7)]",
+        "transition-[box-shadow,background-color] duration-300 hover:bg-[#7dfbc3] hover:shadow-[0_8px_24px_-12px_rgba(109,249,186,0.6)]",
         className,
       )}
     >
@@ -61,7 +61,7 @@ export function SecondaryButton({
       href={href}
       className={cx(
         "group inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-white px-2.5 text-sm font-semibold text-btn-ink",
-        "transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(255,255,255,0.6)]",
+        "transition-shadow duration-300 hover:shadow-[0_8px_24px_-12px_rgba(255,255,255,0.55)]",
         className,
       )}
     >

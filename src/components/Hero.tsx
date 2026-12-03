@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { EASE, Magnetic } from "./motion";
+import { EASE } from "./motion";
 import { PrimaryButton, SecondaryButton } from "./ui";
 import { HeroDemo } from "./HeroDemo";
 
@@ -83,8 +83,9 @@ function Chip({
   return (
     <motion.div
       className={`pointer-events-none absolute z-20 hidden xl:block ${className}`}
-      initial={{ opacity: 0, x: from === "left" ? -40 : 40, scale: 0.9, filter: "blur(6px)" }}
-      animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
+      // transform string (not x/scale) so this runs as a browser animation the demo's Pause can freeze
+      initial={{ opacity: 0, transform: `translateX(${from === "left" ? -40 : 40}px) scale(0.9)`, filter: "blur(6px)" }}
+      animate={{ opacity: 1, transform: "translateX(0px) scale(1)", filter: "blur(0px)" }}
       transition={{ duration: 0.9, ease: EASE, delay }}
     >
       <div
@@ -224,12 +225,8 @@ export function Hero() {
         </motion.p>
 
         <motion.div {...fadeUp(0.9)} className="mt-[41px] flex flex-wrap items-center justify-center gap-[26px]">
-          <Magnetic>
-            <PrimaryButton />
-          </Magnetic>
-          <Magnetic>
-            <SecondaryButton href="#how">See how it works</SecondaryButton>
-          </Magnetic>
+          <PrimaryButton />
+          <SecondaryButton href="#how">See how it works</SecondaryButton>
         </motion.div>
 
         <motion.p {...fadeUp(1.05)} className="mt-[22px] text-sm font-semibold text-white">

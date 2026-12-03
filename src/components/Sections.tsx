@@ -6,7 +6,6 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import {
   EASE,
   ImageReveal,
-  Magnetic,
   Reveal,
   ScalePanel,
   SplitWords,
@@ -531,17 +530,13 @@ export function Cta() {
               </p>
             </StaggerItem>
             <StaggerItem className="mt-[47px] flex flex-wrap items-center justify-center gap-3">
-              <Magnetic>
-                <PrimaryButton className="!text-black" />
-              </Magnetic>
-              <Magnetic>
-                <a
-                  href="https://wa.me/"
-                  className="inline-flex h-12 w-[206px] items-center justify-center rounded-[10px] border border-teal bg-white font-jakarta text-sm font-bold text-teal transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(255,255,255,0.6)]"
-                >
-                  Contact us on Whatsapp
-                </a>
-              </Magnetic>
+              <PrimaryButton className="!text-black" />
+              <a
+                href="https://wa.me/"
+                className="inline-flex h-12 w-[206px] items-center justify-center rounded-[10px] border border-teal bg-white font-jakarta text-sm font-bold text-teal transition-shadow duration-300 hover:shadow-[0_8px_24px_-12px_rgba(255,255,255,0.55)]"
+              >
+                Contact us on Whatsapp
+              </a>
             </StaggerItem>
           </Stagger>
         </div>

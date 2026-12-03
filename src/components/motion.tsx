@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform, type Variants } from "motion/react";
+import { motion, useScroll, useTransform, type Variants } from "motion/react";
 import { Fragment, useRef, type MouseEvent, type ReactNode } from "react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -196,32 +196,6 @@ export function ScalePanel({
   const scale = useTransform(scrollYProgress, [0, 1], [from, 1]);
   return (
     <motion.div ref={ref} id={id} style={{ scale }} className={`will-change-transform ${className ?? ""}`}>
-      {children}
-    </motion.div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Magnetic hover (buttons drift toward the cursor)                     */
-/* ------------------------------------------------------------------ */
-
-export function Magnetic({ children, strength = 0.22 }: { children: ReactNode; strength?: number }) {
-  const x = useSpring(0, { stiffness: 220, damping: 16, mass: 0.4 });
-  const y = useSpring(0, { stiffness: 220, damping: 16, mass: 0.4 });
-  return (
-    <motion.div
-      className="inline-flex"
-      style={{ x, y }}
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        x.set((e.clientX - (r.left + r.width / 2)) * strength);
-        y.set((e.clientY - (r.top + r.height / 2)) * strength);
-      }}
-      onMouseLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-    >
       {children}
     </motion.div>
   );
