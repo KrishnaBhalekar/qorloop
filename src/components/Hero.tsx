@@ -6,6 +6,7 @@ import { useCallback, useLayoutEffect, useRef, useState, type MouseEvent, type R
 import { EASE } from "./motion";
 import { PrimaryButton, SecondaryButton } from "./ui";
 import { HeroDemo } from "./HeroDemo";
+import { HeroFlowDemo } from "./HeroFlowDemo";
 
 /** Dark teal wave backdrop. Figma: image fill at x-113 y44, 1666×1269, fading to white at the bottom. */
 export function HeroBackground() {
@@ -46,7 +47,7 @@ export function HeroBackground() {
   );
 }
 
-const HEADLINE_1 = "All your marketplace.".split(" ");
+const HEADLINE_1 = "All your marketplaces.".split(" ");
 const HEADLINE_2 = "One portal.".split(" ");
 
 const word = {
@@ -138,7 +139,8 @@ function FloatingChips() {
   );
 }
 
-export function Hero() {
+/** `variant="flow"` = preview demo (/preview). It carries its own toasts, so the floating chips are dropped. */
+export function Hero({ variant = "classic" }: { variant?: "classic" | "flow" } = {}) {
   const demoRef = useRef<HTMLDivElement>(null);
 
   // 1) Dashboard grows slightly and rises as it scrolls into view (flat: no 3D tilt).
@@ -253,7 +255,11 @@ export function Hero() {
           transition={{ duration: 1, ease: EASE, delay: 0.9 }}
           className="relative"
         >
-          <HeroDemo onPausedChange={onPausedChange} />
+          {variant === "flow" ? (
+            <HeroFlowDemo onPausedChange={onPausedChange} />
+          ) : (
+            <HeroDemo onPausedChange={onPausedChange} />
+          )}
           {/* cursor spotlight */}
           <motion.div
             aria-hidden
@@ -261,7 +267,7 @@ export function Hero() {
             style={{ background: spotlight, opacity: glowOpacity }}
           />
         </motion.div>
-        <FloatingChips />
+        {variant === "classic" && <FloatingChips />}
       </div>
     </section>
   );

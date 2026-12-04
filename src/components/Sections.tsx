@@ -122,7 +122,7 @@ export function LiveOrders() {
           </div>
           <div className="flex flex-col gap-6 min-[1380px]:absolute min-[1380px]:top-[145px] min-[1380px]:left-[73.95%] min-[1380px]:gap-[162px]">
             <StaggerItem variants={itemFromRight}>
-              <Feature icon="/figma/orders/devices.svg" iconSize={32} title="No more table juggling" text="One login for the whole team." textWidth={230} />
+              <Feature icon="/figma/orders/devices.svg" iconSize={32} title="No more tablet juggling" text="One login for the whole team." textWidth={230} />
             </StaggerItem>
             <StaggerItem variants={itemFromRight}>
               <Feature icon="/figma/orders/work-order.svg" iconSize={36} title="Full order details" text="Items, customer notes, payment type and order time in one view." />
@@ -237,7 +237,7 @@ export function Analytics() {
       </ScalePanel>
 
       <Reveal className="mt-8" y={12}>
-        <CheckLine>Decision based on data, not guesswork.</CheckLine>
+        <CheckLine>Decisions based on data, not guesswork.</CheckLine>
       </Reveal>
     </section>
   );

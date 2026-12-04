@@ -20,7 +20,7 @@ export default function Home() {
         <HeroBackground />
         <AnnouncementBar />
         <Navbar />
-        <Hero />
+        <Hero variant="flow" />
         <LiveOrders />
         <StockPrice />
         <Analytics />

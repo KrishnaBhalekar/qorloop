@@ -197,7 +197,7 @@ const HUB_C = { x: 517.5, y: 281.5 };
 
 const OUTPUTS = [
   { title: "Orders", sub: "One live queue", icon: "/figma/hero/cart.svg", full: true },
-  { title: "Checkout", sub: "Posted to your POS/ERP", icon: "/figma/hero/checkout.svg" },
+  { title: "Checkout", sub: "Posted to your ERP", icon: "/figma/hero/checkout.svg" },
   { title: "Live inventory", sub: "Stock synced everywhere", icon: "/figma/hero/stack.svg" },
   { title: "Analytics", sub: "Every channel, one view", icon: "/figma/hero/signal.svg" },
 ];
