@@ -108,7 +108,7 @@ export function LiveOrders() {
 
       <ScalePanel className="relative mx-auto mt-[25px] max-w-[1340px] overflow-hidden rounded-[14px] border border-[#dfdfdf] bg-teal min-[1380px]:h-[492px]">
         <ImageReveal className="relative aspect-[718/492] w-full min-[1380px]:absolute min-[1380px]:top-0 min-[1380px]:left-[0.52%] min-[1380px]:h-full min-[1380px]:w-[53.59%]">
-          <Image src="/figma/orders/queue.png" alt="Live order queue in Qorloop" fill sizes="(min-width:1280px) 720px, 100vw" className="object-contain" />
+          <Image src="/figma/orders/live-order-queue.png" alt="Live order queue in Qorloop" fill quality={90} sizes="(min-width:1380px) 720px, 100vw" className="object-contain" />
         </ImageReveal>
 
         <Stagger className="grid gap-6 p-6 sm:grid-cols-2 min-[1380px]:absolute min-[1380px]:inset-0 min-[1380px]:block min-[1380px]:p-0" stagger={0.15}>
@@ -169,12 +169,7 @@ export function StockPrice() {
           </Stagger>
 
           <ImageReveal className="relative aspect-[668/581] w-full max-w-[668px] shrink-0 overflow-hidden rounded-[14px] border border-[#dfdfdf] bg-gradient-to-b from-[#3e8d92] to-[#6c726f]">
-            <div className="absolute top-[1.63%] left-[-0.11%] h-[98.43%] w-[98.88%]">
-              <Image src="/figma/stock/inventory-bg.png" alt="" fill sizes="668px" />
-            </div>
-            <div className="absolute top-[1.56%] left-[0.36%] h-[98.26%] w-[98.3%]">
-              <Image src="/figma/stock/inventory.png" alt="Inventory and pricing dashboard" fill sizes="(min-width:768px) 668px, 100vw" />
-            </div>
+            <Image src="/figma/stock/inventory-pricing.png" alt="Inventory and pricing dashboard" fill quality={90} sizes="(min-width:700px) 668px, 100vw" />
           </ImageReveal>
 
           <Stagger className="grid w-full gap-6 sm:grid-cols-2 min-[1380px]:flex min-[1380px]:w-[288px] min-[1380px]:shrink-0 min-[1380px]:flex-col min-[1380px]:gap-[210px]" stagger={0.2}>
@@ -219,8 +214,8 @@ export function Analytics() {
       />
 
       <ScalePanel className="relative mx-auto mt-[42px] max-w-[1341px] overflow-hidden rounded-[14px] bg-teal min-[1380px]:h-[619px]">
-        <ImageReveal className="relative m-3 aspect-[695/592] min-[1380px]:absolute min-[1380px]:top-[2.13%] min-[1380px]:left-[1.3%] min-[1380px]:m-0 min-[1380px]:h-[95.66%] min-[1380px]:w-[51.86%] min-[1380px]:aspect-auto">
-          <Image src="/figma/analytics/sales.png" alt="Sales performance dashboard" fill sizes="(min-width:1280px) 700px, 100vw" className="rounded-[10px]" />
+        <ImageReveal className="relative m-3 aspect-[2758/2282] min-[1380px]:absolute min-[1380px]:top-[2.13%] min-[1380px]:left-[1.3%] min-[1380px]:m-0 min-[1380px]:h-[95.66%] min-[1380px]:w-[51.86%] min-[1380px]:aspect-auto">
+          <Image src="/figma/analytics/sales-performance.png" alt="Sales performance dashboard" fill quality={90} sizes="(min-width:1380px) 700px, 100vw" className="object-contain" />
         </ImageReveal>
 
         <Stagger className="grid gap-6 p-6 sm:grid-cols-2 min-[1380px]:absolute min-[1380px]:inset-0 min-[1380px]:block min-[1380px]:p-0" stagger={0.12}>
