@@ -7,8 +7,12 @@ import { EASE } from "./motion";
 import { PrimaryButton, SecondaryButton } from "./ui";
 import { HeroDemo } from "./HeroDemo";
 import { HeroFlowDemo } from "./HeroFlowDemo";
+import { HeroWaves } from "./HeroWaves";
 
-/** Dark teal wave backdrop. Figma: image fill at x-113 y44, 1666×1269, fading to white at the bottom. */
+/**
+ * Dark teal wave backdrop. Figma: image fill at x-113 y44, 1666×1269, fading to white at the bottom.
+ * Drawn in code (HeroWaves SVG) so it stays sharp at any size.
+ */
 export function HeroBackground() {
   // Ends 40px above the dashboard's bottom edge (Figma: 1353 − 40 = 1313 at 1440px). Measured so it adapts on mobile.
   const [h, setH] = useState(1313);
@@ -38,7 +42,7 @@ export function HeroBackground() {
       >
         {/* slow drift of the light waves (CSS, runs on the GPU) */}
         <div className="animate-drift absolute inset-0">
-          <Image src="/figma/hero/bg-frame187.png" alt="" fill priority sizes="1666px" className="object-cover" />
+          <HeroWaves className="absolute inset-0 size-full" />
         </div>
       </motion.div>
       {/* white fade behind the lower half of the dashboard (Figma Frame 189 / Ellipse 15) */}

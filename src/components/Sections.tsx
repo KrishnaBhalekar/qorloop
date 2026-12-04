@@ -19,6 +19,7 @@ import {
   trackSpotlight,
 } from "./motion";
 import { CheckLine, Feature, IconTile, PrimaryButton, SectionHeading, SectionTag, cx } from "./ui";
+import { HeroWaves } from "./HeroWaves";
 
 /* ------------------------------------------------------------------ */
 /* Shared section header                                               */
@@ -508,7 +509,8 @@ export function Cta() {
       <ScalePanel className="mx-auto max-w-[1445px]" from={0.92}>
         <div ref={ref} className="relative flex min-h-[582px] items-center justify-center overflow-hidden rounded-[20px] bg-teal px-4 py-20">
           <motion.div aria-hidden style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
-            <Image src="/figma/cta/bg.png" alt="" fill sizes="1445px" className="object-cover" />
+            {/* same code-drawn waves as the hero */}
+            <HeroWaves className="absolute inset-0 size-full" />
           </motion.div>
           <Stagger className="relative flex max-w-[778px] flex-col items-center text-center" stagger={0.12}>
             <StaggerItem>
