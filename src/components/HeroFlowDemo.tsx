@@ -601,7 +601,7 @@ function OrderOverlay({ ms }: { ms: number }) {
             key="done"
             icon={<Image src="/figma/check-circle.svg" alt="" width={28} height={28} />}
             title="Order #1048 completed"
-            sub="Accepted, posted, stock updated · 0 clicks"
+            sub="Accepted and posted automatically"
           />
         )}
       </AnimatePresence>
