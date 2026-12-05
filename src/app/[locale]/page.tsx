@@ -41,7 +41,7 @@ export default async function Home({ params }: Props) {
           <Analytics />
           <Erp />
           <Steps />
-          <Ecosystem logos />
+          <Ecosystem />
           <WhoItsFor />
         </CompactMobile>
         <Cta />
