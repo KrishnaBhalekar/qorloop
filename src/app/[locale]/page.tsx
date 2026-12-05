@@ -3,6 +3,7 @@ import { AnnouncementBar, Navbar } from "@/components/Navbar";
 import { Hero, HeroBackground } from "@/components/Hero";
 import {
   Analytics,
+  CompactMobile,
   Cta,
   Ecosystem,
   Erp,
@@ -30,13 +31,16 @@ export default async function Home({ params }: Props) {
         <AnnouncementBar />
         <Navbar />
         <Hero variant="flow" />
-        <LiveOrders />
-        <StockPrice />
-        <Analytics />
-        <Erp />
-        <Steps />
-        <Ecosystem />
-        <WhoItsFor />
+        {/* phones: icon boxes two to a row, smaller step and info cards */}
+        <CompactMobile>
+          <LiveOrders />
+          <StockPrice />
+          <Analytics />
+          <Erp />
+          <Steps />
+          <Ecosystem />
+          <WhoItsFor />
+        </CompactMobile>
         <Cta />
         <Footer />
       </main>

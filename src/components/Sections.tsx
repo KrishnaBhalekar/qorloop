@@ -24,10 +24,9 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { MARKETPLACES, MarketplaceLogo } from "./Marketplaces";
 
 /*
- * Compact phone layouts (preview): icon boxes sit two to a row or side by side instead of one per
- * screen, and the ecosystem shows the real marketplace logos. Off by default, so pages that don't
- * wrap their sections in <CompactMobile> are unchanged. Only affects screens below 640px (max-sm),
- * except the ecosystem logos.
+ * Compact phone layouts: icon boxes sit two to a row or side by side instead of one per screen,
+ * and step/info cards are shorter. Off unless the sections are wrapped in <CompactMobile> (the home
+ * page does). Only affects screens below 640px (max-sm).
  */
 const CompactCtx = createContext(false);
 export function CompactMobile({ children }: { children: ReactNode }) {
@@ -466,7 +465,8 @@ const ECO = [
   { icon: "/figma/eco/cloud-upload.svg", size: 32 },
 ];
 
-export function Ecosystem() {
+/** `logos`: show the marketplaces' own logos (preview, waiting for logo approval). */
+export function Ecosystem({ logos }: { logos?: boolean } = {}) {
   const { t } = useI18n();
   const compact = useCompact();
   return (
@@ -483,20 +483,20 @@ export function Ecosystem() {
           gapTag={17}
           gapText={8}
         />
-        {compact ? (
+        {logos ? (
           <EcosystemLogos />
         ) : (
-        <Stagger className="mx-auto mt-14 grid max-w-[1224px] grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 lg:mt-[60px] lg:grid-cols-4 lg:gap-[84px]" stagger={0.12}>
+        <Stagger className={cx("mx-auto mt-14 grid max-w-[1224px] grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 lg:mt-[60px] lg:grid-cols-4 lg:gap-[84px]", compact && "max-sm:mt-10 max-sm:grid-cols-2 max-sm:justify-items-stretch max-sm:gap-3")} stagger={0.12}>
           {ECO.map((c, i) => (
             <StaggerItem key={c.icon} variants={itemScale}>
               <div
                 onMouseMove={trackSpotlight}
                 style={{ ["--float" as string]: "-6px", ["--float-dur" as string]: "4s", ["--float-delay" as string]: `${i * -0.9}s` }}
-                className={cx(glassCard, "animate-float group flex h-[216px] w-[243px] flex-col items-center justify-center gap-10 transition-shadow duration-500 hover:shadow-[0_0_40px_-6px_rgba(109,249,186,0.6)]")}
+                className={cx(glassCard, "animate-float group flex h-[216px] w-[243px] flex-col items-center justify-center gap-10 transition-shadow duration-500 hover:shadow-[0_0_40px_-6px_rgba(109,249,186,0.6)]", compact && "max-sm:h-[140px] max-sm:w-full max-sm:gap-4")}
               >
                 <Spotlight color="rgba(109,249,186,0.2)" size={260} />
-                <IconTile src={c.icon} size={c.size} className="relative" />
-                <p className="relative font-heading text-xl font-extrabold whitespace-nowrap text-white">{t.eco.items[i]}</p>
+                <IconTile src={c.icon} size={c.size} className={cx("relative", compact && SMALL_TILE)} />
+                <p className={cx("relative font-heading text-xl font-extrabold whitespace-nowrap text-white", compact && "max-sm:px-2 max-sm:text-center max-sm:text-[15px] max-sm:leading-5 max-sm:whitespace-normal")}>{t.eco.items[i]}</p>
               </div>
             </StaggerItem>
           ))}
@@ -652,10 +652,10 @@ export function Footer() {
           {t.footer.columns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="lg:pt-2">
               <p className="font-jakarta text-lg leading-6 font-extrabold text-forest">{col.title}</p>
-              <ul className="mt-5 flex flex-col gap-3.5">
+              <ul className="mt-3 flex flex-col gap-0 lg:mt-5 lg:gap-3.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a href={lp(l.href)} className="font-jakarta text-[15px] leading-6 text-[#3a3a3a] transition-colors hover:text-forest">
+                    <a href={lp(l.href)} className="inline-block py-2 font-jakarta text-[15px] leading-6 text-[#3a3a3a] transition-colors hover:text-forest lg:py-0">
                       {l.label}
                     </a>
                   </li>

@@ -34,7 +34,7 @@ export function LegalPage({ locale, doc }: { locale: Locale; doc: LegalDoc }) {
               className="absolute top-[-8.19%] left-0 h-[121.17%] w-full max-w-none"
             />
           </Link>
-          <Link href={home} className="text-sm font-semibold text-white transition-colors hover:text-mint">
+          <Link href={home} className="-my-2 py-3 text-sm font-semibold text-white transition-colors hover:text-mint">
             {t.legal.back}
           </Link>
         </div>
