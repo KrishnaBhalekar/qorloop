@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import localFont from "next/font/local";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { getDictionary } from "@/i18n";
 import { LOCALES, dirOf, isLocale } from "@/i18n/config";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 // Fonts are stored in src/fonts (from Google Fonts, SIL Open Font License) so the build never
@@ -46,12 +47,39 @@ const arabicBody = localFont({
   preload: false,
 });
 
-/** Absolute base for canonical/alternate links. */
-const SITE_URL =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+export const metadata: Metadata = {
+  // Absolute base for canonical/alternate links and social images.
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  // Icons: favicon.ico comes from src/app; Google's results use a square icon of 48px multiples (192).
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
+  manifest: "/manifest.webmanifest",
+  keywords: [
+    "Qorloop",
+    "Talabat",
+    "Snoonu",
+    "Rafeeq",
+    "marketplace order management",
+    "delivery app integration",
+    "restaurant order management",
+    "grocery store",
+    "retail",
+    "inventory sync",
+    "stock and price sync",
+    "ERP integration",
+    "Qatar",
+    "Doha",
+  ],
+  robots: { index: true, follow: true },
+};
 
-export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
+export const viewport: Viewport = { themeColor: "#004145" };
 
 // Both languages are pre-rendered; any other /xx prefix is a 404.
 export const dynamicParams = false;

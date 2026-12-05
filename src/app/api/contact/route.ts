@@ -4,6 +4,7 @@ import { REASONS, phoneDigits, validateContact, type ContactInput } from "@/lib/
 import { acknowledgementEmail, teamEmail } from "@/lib/emails";
 import { getDictionary } from "@/i18n";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
+import { SITE_URL } from "@/lib/site";
 
 /*
  * POST /api/contact — sends the enquiry to the team inbox through Resend, then an automatic
@@ -29,10 +30,7 @@ function rateLimited(ip: string) {
 
 /** Public address of the site, for the logo in emails (email clients can't load relative images). */
 function siteUrl(req: Request) {
-  const explicit = process.env.SITE_URL;
-  if (explicit) return explicit.replace(/\/$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return `https://${vercel}`;
+  if (process.env.SITE_URL || process.env.NODE_ENV !== "development") return SITE_URL;
   return new URL(req.url).origin;
 }
 

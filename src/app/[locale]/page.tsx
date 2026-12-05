@@ -12,16 +12,19 @@ import {
   StockPrice,
   WhoItsFor,
 } from "@/components/Sections";
-import { pageMetadata } from "@/i18n/metadata";
+import { localeOf, pageMetadata } from "@/i18n/metadata";
+import { StructuredData } from "@/components/StructuredData";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export const generateMetadata = ({ params }: Props) =>
   pageMetadata(params, "/", (m) => ({ title: m.homeTitle, description: m.homeDescription }));
 
-export default function Home() {
+export default async function Home({ params }: Props) {
+  const locale = await localeOf(params);
   return (
     <Providers>
+      <StructuredData locale={locale} />
       <main className="relative overflow-x-clip">
         <HeroBackground />
         <AnnouncementBar />
