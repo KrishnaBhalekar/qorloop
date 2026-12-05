@@ -7,7 +7,6 @@ import { EASE } from "./motion";
 import { PrimaryButton, SecondaryButton } from "./ui";
 import { HeroDemo } from "./HeroDemo";
 import { HeroFlowDemo } from "./HeroFlowDemo";
-import { HeroPhoneDemo } from "./HeroPhoneDemo";
 import { HeroWaves } from "./HeroWaves";
 import { useI18n } from "@/i18n/I18nProvider";
 
@@ -263,15 +262,7 @@ export function Hero({ variant = "classic" }: { variant?: "classic" | "flow" } =
           className="relative"
         >
           {variant === "flow" ? (
-            <>
-              {/* phones get a readable portrait version; the wide scene would shrink to a third */}
-              <div className="max-sm:hidden">
-                <HeroFlowDemo onPausedChange={onPausedChange} />
-              </div>
-              <div className="sm:hidden">
-                <HeroPhoneDemo />
-              </div>
-            </>
+            <HeroFlowDemo onPausedChange={onPausedChange} />
           ) : (
             <HeroDemo onPausedChange={onPausedChange} />
           )}
