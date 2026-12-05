@@ -141,9 +141,9 @@ const SYNC_AT = [2300, 3000, 3700];
 type Channel = { name: string; logo?: string; tag?: string; icon?: string };
 
 const CHANNELS: Channel[] = [
-  { name: "Talabat", logo: "/figma/hero/talabat.svg" },
-  { name: "Snoonu", logo: "/figma/hero/snoonu.svg", tag: "Snoonu" },
-  { name: "Rafeeq", logo: "/figma/hero/rafeeq.svg", tag: "Rafeeq" },
+  { name: "Talabat", logo: "/logos/talabat.png" },
+  { name: "Snoonu", logo: "/logos/snoonu.png" },
+  { name: "Rafeeq", logo: "/logos/rafeeq.png" },
 ];
 
 const N = CHANNELS.length;
@@ -180,7 +180,7 @@ function ChannelLogo({ i, size = 28 }: { i: number; size?: number }) {
   if (c.logo) {
     return (
       <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
-        <Image src={c.logo} alt="" width={size} height={size} className="absolute inset-0 size-full" />
+        <Image src={c.logo} alt="" width={size * 2} height={size * 2} className="absolute inset-0 size-full rounded-[22%]" />
         {c.tag && <span className="relative text-[5px] leading-none font-bold text-white">{c.tag}</span>}
       </span>
     );

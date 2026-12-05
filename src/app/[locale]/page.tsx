@@ -1,6 +1,7 @@
 import { Providers } from "@/components/Providers";
 import { AnnouncementBar, Navbar } from "@/components/Navbar";
 import { Hero, HeroBackground } from "@/components/Hero";
+import { MarketplaceStrip } from "@/components/Marketplaces";
 import {
   Analytics,
   CompactMobile,
@@ -31,6 +32,8 @@ export default async function Home({ params }: Props) {
         <AnnouncementBar />
         <Navbar />
         <Hero variant="flow" />
+        {/* the marketplaces we connect to, big enough to read at a glance */}
+        <MarketplaceStrip />
         {/* phones: icon boxes two to a row, smaller step and info cards */}
         <CompactMobile>
           <LiveOrders />
@@ -38,7 +41,7 @@ export default async function Home({ params }: Props) {
           <Analytics />
           <Erp />
           <Steps />
-          <Ecosystem />
+          <Ecosystem logos />
           <WhoItsFor />
         </CompactMobile>
         <Cta />

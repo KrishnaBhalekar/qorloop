@@ -7,15 +7,15 @@ import { useI18n } from "@/i18n/I18nProvider";
 
 /*
  * Marketplaces Qorloop connects to. Brand names stay in Latin script in every language.
- * TODO: confirm the list (Phase 1 integrations only) and get approval to use these logos.
- * Then save the official app icons as /public/logos/<id>.svg and set `logo` below. Until then,
- * Snoonu and Rafeeq show a stand-in tile in the colour from the Figma file.
+ * Logos: each company's official app icon (Qatar App Store), 256px, in /public/logos.
+ * TODO: confirm the list (Phase 1 integrations only) and permission to show these logos.
+ * `logo: null` falls back to a tile in the brand colour with the name on it.
  */
-export const MARKETPLACES = [
-  { id: "talabat", name: "Talabat", logo: "/figma/hero/talabat.svg", color: "#F05D24" },
-  { id: "snoonu", name: "Snoonu", logo: null, color: "#FF0400" },
-  { id: "rafeeq", name: "Rafeeq", logo: null, color: "#00D000" },
-] as const;
+export const MARKETPLACES: readonly { id: string; name: string; logo: string | null; color: string }[] = [
+  { id: "talabat", name: "Talabat", logo: "/logos/talabat.png", color: "#FF5A00" },
+  { id: "snoonu", name: "Snoonu", logo: "/logos/snoonu.png", color: "#DA0219" },
+  { id: "rafeeq", name: "Rafeeq", logo: "/logos/rafeeq.png", color: "#7C1CDA" },
+];
 
 export type Marketplace = (typeof MARKETPLACES)[number];
 
