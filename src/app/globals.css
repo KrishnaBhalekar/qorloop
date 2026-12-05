@@ -26,6 +26,24 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * Arabic pages: Arabic faces first. They only carry Arabic letters, so Latin words in the text
+ * (Qorloop, ERP, Excel) still use the English fonts that follow in the list.
+ */
+html[lang="ar"] {
+  --font-heading: var(--font-ar-heading), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-ar-body), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-jakarta: var(--font-ar-body), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+/* Arabic letters join up: letter-spacing would pull them apart. Left-to-right islands (the product demo) keep theirs. */
+html[lang="ar"] body :not([dir="ltr"], [dir="ltr"] *) {
+  letter-spacing: 0 !important;
+}
+/* Arabic script needs taller lines than the Latin-tuned headings allow. */
+html[lang="ar"] :is(h1, h2):not([dir="ltr"] *) {
+  line-height: 1.45 !important;
+}
+
 /* Animated light sweep across text ("One portal.") */
 @keyframes shine {
   0% {

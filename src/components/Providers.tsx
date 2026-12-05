@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { MotionConfig } from "motion/react";
 import { useEffect, type ReactNode } from "react";
+import { setLenis } from "@/lib/scroll";
 
 /**
  * - Lenis: soft, inertia-based smooth scrolling (up and down), also for #anchor links.
@@ -19,7 +20,11 @@ export function Providers({ children }: { children: ReactNode }) {
       autoRaf: true,
       anchors: { offset: -110, duration: 1.4 }, // land below the sticky navbar
     });
-    return () => lenis.destroy();
+    setLenis(lenis);
+    return () => {
+      setLenis(null);
+      lenis.destroy();
+    };
   }, []);
 
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;

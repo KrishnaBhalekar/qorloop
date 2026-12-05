@@ -8,6 +8,7 @@ import { PrimaryButton, SecondaryButton } from "./ui";
 import { HeroDemo } from "./HeroDemo";
 import { HeroFlowDemo } from "./HeroFlowDemo";
 import { HeroWaves } from "./HeroWaves";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /**
  * Dark teal wave backdrop. Figma: image fill at x-113 y44, 1666×1269, fading to white at the bottom.
@@ -50,9 +51,6 @@ export function HeroBackground() {
     </div>
   );
 }
-
-const HEADLINE_1 = "All your marketplaces.".split(" ");
-const HEADLINE_2 = "One portal.".split(" ");
 
 const word = {
   hidden: { opacity: 0, y: 40, filter: "blur(12px)" },
@@ -145,6 +143,9 @@ function FloatingChips() {
 
 /** `variant="flow"` = preview demo (/preview). It carries its own toasts, so the floating chips are dropped. */
 export function Hero({ variant = "classic" }: { variant?: "classic" | "flow" } = {}) {
+  const { t } = useI18n();
+  const HEADLINE_1 = t.hero.line1.split(" ");
+  const HEADLINE_2 = t.hero.line2.split(" ");
   const demoRef = useRef<HTMLDivElement>(null);
 
   // 1) Dashboard grows slightly and rises as it scrolls into view (flat: no 3D tilt).
@@ -196,7 +197,7 @@ export function Hero({ variant = "classic" }: { variant?: "classic" | "flow" } =
             <span className="absolute inset-0 animate-ping rounded-full bg-btn-ink/40" />
             <span className="relative size-[10.63px] rounded-full bg-btn-ink" />
           </span>
-          Marketplace Operations Simplified
+          {t.hero.badge}
         </motion.span>
 
         <h1 className="mt-[18px] font-heading text-[40px] leading-[1.15] tracking-[-0.64px] text-white sm:text-[52px] lg:text-[64px] lg:leading-[80px]">
@@ -227,18 +228,16 @@ export function Hero({ variant = "classic" }: { variant?: "classic" | "flow" } =
           {...fadeUp(0.75)}
           className="mt-[19px] max-w-[430px] text-sm leading-[22px] font-medium tracking-[-0.14px] text-body-light"
         >
-          Qorloop brings live orders from all your marketplaces into one portal, connects to your ERP, and lets you update
-          stock and prices everywhere from the same place.
+          {t.hero.text}
         </motion.p>
 
         <motion.div {...fadeUp(0.9)} className="mt-[41px] flex flex-wrap items-center justify-center gap-[26px]">
           <PrimaryButton />
-          <SecondaryButton href="#how">See how it works</SecondaryButton>
+          <SecondaryButton href="#how">{t.hero.howItWorks}</SecondaryButton>
         </motion.div>
 
         <motion.p {...fadeUp(1.05)} className="mt-[22px] text-sm font-semibold text-white">
-          <span className="text-mint">Built in Qatar</span>{" "}
-          <span className="font-normal">for restaurants, grocery and retail stores</span>
+          <span className="text-mint">{t.builtIn}</span> <span className="font-normal">{t.builtFor}</span>
         </motion.p>
       </motion.div>
 
@@ -246,6 +245,9 @@ export function Hero({ variant = "classic" }: { variant?: "classic" | "flow" } =
       <div
         ref={demoRef}
         id="hero-demo"
+        // the demo shows the product screen (English UI, laid out left to right) in every language
+        dir="ltr"
+        lang="en"
         onMouseMove={onMove}
         onMouseLeave={onLeave}
         className="relative mx-auto mt-[38px] max-w-[1054px]"

@@ -1,35 +1,42 @@
+"use client";
+
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 
 /* ---------- Buttons ---------- */
 
+/** Points the reading direction: right in English, left in Arabic. */
 function Arrow() {
   return (
-    <Image
-      src="/figma/arrow-right.svg"
-      alt=""
-      width={16}
-      height={16}
-      className="transition-transform duration-300 group-hover:translate-x-0.5"
-    />
+    <span className="inline-flex rtl:-scale-x-100">
+      <Image
+        src="/figma/arrow-right.svg"
+        alt=""
+        width={16}
+        height={16}
+        className="transition-transform duration-300 group-hover:translate-x-0.5"
+      />
+    </span>
   );
 }
 
-/** Mint "Book a demo" button — 154×48, radius 10, white bottom border. */
+/** Mint "Book a demo" button — 154×48, radius 10, white bottom border. Defaults to the contact page. */
 export function PrimaryButton({
-  children = "Book a demo",
-  href = "#demo",
+  children,
+  href,
   className,
 }: {
   children?: ReactNode;
   href?: string;
   className?: string;
 }) {
+  const { t, lp } = useI18n();
   return (
     <a
-      href={href}
+      href={href ?? lp("/contact")}
       className={cx(
         "group relative inline-flex h-12 min-w-[154px] items-center justify-center gap-2 overflow-hidden rounded-[10px] border-b border-white bg-mint px-4 text-sm font-semibold text-btn-ink",
         "transition-[box-shadow,background-color] duration-300 hover:bg-[#7dfbc3] hover:shadow-[0_8px_24px_-12px_rgba(109,249,186,0.6)]",
@@ -38,7 +45,7 @@ export function PrimaryButton({
     >
       {/* shine sweep on hover */}
       <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/50 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
-      <span className="relative whitespace-nowrap">{children}</span>
+      <span className="relative whitespace-nowrap">{children ?? t.bookDemo}</span>
       <span className="relative">
         <Arrow />
       </span>
@@ -157,6 +164,7 @@ export function Feature({
   className,
   textWidth = 213,
   pale,
+  compact,
 }: {
   icon: string;
   iconSize: number;
@@ -165,12 +173,25 @@ export function Feature({
   className?: string;
   textWidth?: number;
   pale?: boolean;
+  /** Phones: smaller icon above the text, so two features fit side by side. */
+  compact?: boolean;
 }) {
   return (
-    <div className={cx("group flex items-center gap-4 text-white", className)}>
-      <IconTile src={icon} size={iconSize} pale={pale} />
+    <div
+      className={cx(
+        "group flex text-white",
+        compact ? "flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4" : "items-center gap-4",
+        className,
+      )}
+    >
+      <IconTile
+        src={icon}
+        size={iconSize}
+        pale={pale}
+        className={compact ? "max-sm:h-[52px] max-sm:w-[58px] max-sm:rounded-[15px] max-sm:[&>img]:w-[30px]!" : undefined}
+      />
       <div className="flex flex-col gap-[5px]" style={{ maxWidth: textWidth }}>
-        <p className="text-lg leading-[23.5px] font-semibold">{title}</p>
+        <p className={cx("font-semibold", compact ? "text-[15px] leading-5 sm:text-lg sm:leading-[23.5px]" : "text-lg leading-[23.5px]")}>{title}</p>
         <p className="text-xs leading-[18px] text-white/90">{text}</p>
       </div>
     </div>
