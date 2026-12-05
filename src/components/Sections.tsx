@@ -21,7 +21,7 @@ import {
 import { CheckLine, Feature, IconTile, PrimaryButton, SectionHeading, SectionTag, cx } from "./ui";
 import { HeroWaves } from "./HeroWaves";
 import { useI18n } from "@/i18n/I18nProvider";
-import { MARKETPLACES, MarketplaceWordmark } from "./Marketplaces";
+import { MARKETPLACES, MarketplaceLogo } from "./Marketplaces";
 
 /*
  * Compact phone layouts: icon boxes sit two to a row or side by side instead of one per screen,
@@ -514,17 +514,7 @@ export function Ecosystem({ logos }: { logos?: boolean } = {}) {
 function EcosystemLogos() {
   const { t } = useI18n();
   const tiles = [
-    // official wordmarks on a white plate, so the red and purple logos stay legible on teal
-    ...MARKETPLACES.map((m) => ({
-      key: m.id,
-      visual: (
-        <span className="flex h-[64px] w-[124px] items-center justify-center rounded-[14px] bg-white px-3 shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)] sm:h-[72px] sm:w-[140px]">
-          <MarketplaceWordmark m={m} className="h-[38px] w-full sm:h-[42px]" />
-        </span>
-      ),
-      label: null,
-      ltr: true,
-    })),
+    ...MARKETPLACES.map((m) => ({ key: m.id, visual: <MarketplaceLogo m={m} size={56} className="sm:size-[64px]!" />, label: m.name, ltr: true })),
     ...ECO.slice(1).map((c, i) => ({
       key: c.icon,
       visual: <IconTile src={c.icon} size={c.size} className="relative max-sm:h-[56px] max-sm:w-[62px] max-sm:[&>img]:w-[30px]!" />,
@@ -543,11 +533,9 @@ function EcosystemLogos() {
           >
             <Spotlight color="rgba(109,249,186,0.2)" size={220} />
             <span className="relative transition-transform duration-500 ease-out-expo group-hover:scale-105">{tile.visual}</span>
-            {tile.label && (
-              <p dir={tile.ltr ? "ltr" : undefined} className="relative px-2 text-center font-heading text-[15px] leading-5 font-extrabold text-white sm:text-lg">
-                {tile.label}
-              </p>
-            )}
+            <p dir={tile.ltr ? "ltr" : undefined} className="relative px-2 text-center font-heading text-[15px] leading-5 font-extrabold text-white sm:text-lg">
+              {tile.label}
+            </p>
           </div>
         </StaggerItem>
       ))}
