@@ -42,6 +42,8 @@ import { EASE } from "./motion";
 
 const W = 1054;
 const H = 715;
+const SCENE_H = 657; // browser bar + canvas, without the player controls
+const COMPACT_BELOW = 0.62; // scale under which the controls move out of the scaled window (phones)
 const SCENE_MS = 8000;
 
 const TABS = [
@@ -957,6 +959,117 @@ export function HeroFlowDemo({ onPausedChange }: { onPausedChange?: (paused: boo
   };
 
   const Overlay = OVERLAYS[active];
+  const compact = scale < COMPACT_BELOW;
+
+  const pauseIcon =
+    paused || reduce ? (
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
+        <path d="M3 1.5v11l9-5.5z" fill="#0B6B45" />
+      </svg>
+    ) : (
+      <svg width="11" height="13" viewBox="0 0 10.34 12.92" aria-hidden>
+        <path d="M0 0h3.875v12.917H0zM6.458 0h3.875v12.917H6.458z" fill="#0B6B45" />
+      </svg>
+    );
+
+  const bar = (i: number) => (
+    <span className="relative block h-[5px] w-full overflow-hidden rounded-[64px] bg-[#cfcfcf]">
+      <motion.span
+        className={`absolute inset-0 rounded-[64px] bg-forest ${i < active ? "transition-transform duration-500 ease-out" : ""}`}
+        style={{ x: i === active ? barX : i < active ? "0%" : "-100%", opacity: i > active ? 0 : 1 }}
+      />
+    </span>
+  );
+
+  // browser bar + canvas, laid out at full size (1054px) and scaled as one piece
+  const scene = (
+    <>
+      <div className="absolute top-4 left-[16.69px] flex items-center gap-[26px]">
+        <Image src="/figma/hero/traffic-lights.svg" alt="" width={59} height={12} className="h-[11.75px] w-[59.24px]" />
+        <div className="flex h-[29px] w-[263px] items-center justify-center rounded-lg border-[0.5px] border-[#c2c2c2] bg-white text-sm font-medium text-[#525252]">
+          yourstore.qorloop.com / dashboard
+        </div>
+      </div>
+
+      <div
+        ref={canvasRef}
+        className="absolute top-[60px] left-1/2 h-[591px] w-[1030px] -translate-x-1/2 overflow-hidden rounded-lg border border-[#ccc]"
+      >
+        <Image src="/figma/hero/dash-bg.png" alt="" fill sizes="1030px" className="object-cover" />
+        <div className="absolute inset-0 bg-[rgba(226,255,241,0.78)]" />
+        <div className="dot-grid absolute inset-0 opacity-70" />
+        <Clock.Provider value={progress}>
+          <Timeline.Provider value={timeline}>
+            {started && <Stage active={active} ms={ms} />}
+            <AnimatePresence>
+              {started && Overlay && (
+                <motion.div
+                  key={`${active}-${runId}`}
+                  className="pointer-events-none absolute inset-0"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                >
+                  <Overlay ms={ms} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </Timeline.Provider>
+        </Clock.Provider>
+      </div>
+    </>
+  );
+
+  // Phones: only the scene shrinks. The window frame and the player controls stay full size, and the
+  // current chapter's name is shown under its bar so it can be read.
+  if (compact) {
+    return (
+      <div ref={wrapRef} className="relative w-full">
+        <div className="overflow-hidden rounded-2xl border border-[#cacaca] bg-white shadow-[0_40px_80px_-30px_rgba(0,48,48,0.45)]">
+        <div className="relative w-full" style={{ height: SCENE_H * scale }}>
+          <div className="absolute top-0 left-0 origin-top-left" style={{ width: W, height: SCENE_H, transform: `scale(${scale})` }}>
+            {scene}
+          </div>
+        </div>
+        <div className="flex items-start gap-3 px-3 pt-2 pb-3.5">
+          <button
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? "Play demo" : "Pause demo"}
+            className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#d9d9d9] shadow-[0_0_4px_rgba(0,0,0,0.25)] transition-transform active:scale-95"
+          >
+            {pauseIcon}
+          </button>
+          <div className="min-w-0 flex-1 pt-[13px]">
+            <div className="flex gap-2">
+              {TABS.map((t, i) => (
+                <button
+                  key={t}
+                  onClick={() => go(i)}
+                  aria-label={t}
+                  aria-current={i === active ? "step" : undefined}
+                  className={`-my-3 basis-0 py-3 transition-[flex-grow] duration-500 ease-out ${i === active ? "grow-[3]" : "grow"}`}
+                >
+                  {bar(i)}
+                </button>
+              ))}
+            </div>
+            {/* the current chapter, readable: the whole row is its width */}
+            <motion.p
+              key={active}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="mt-2 text-[14px] leading-[18px] font-semibold text-black"
+            >
+              {TABS[active]}
+            </motion.p>
+          </div>
+        </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div ref={wrapRef} className="relative w-full" style={{ height: H * scale }}>
@@ -964,40 +1077,7 @@ export function HeroFlowDemo({ onPausedChange }: { onPausedChange?: (paused: boo
         className="absolute top-0 left-0 origin-top-left overflow-hidden rounded-2xl border border-[#cacaca] bg-white shadow-[0_40px_80px_-30px_rgba(0,48,48,0.45)]"
         style={{ width: W, height: H, transform: `scale(${scale})` }}
       >
-        <div className="absolute top-4 left-[16.69px] flex items-center gap-[26px]">
-          <Image src="/figma/hero/traffic-lights.svg" alt="" width={59} height={12} className="h-[11.75px] w-[59.24px]" />
-          <div className="flex h-[29px] w-[263px] items-center justify-center rounded-lg border-[0.5px] border-[#c2c2c2] bg-white text-sm font-medium text-[#525252]">
-            yourstore.qorloop.com / dashboard
-          </div>
-        </div>
-
-        <div
-          ref={canvasRef}
-          className="absolute top-[60px] left-1/2 h-[591px] w-[1030px] -translate-x-1/2 overflow-hidden rounded-lg border border-[#ccc]"
-        >
-          <Image src="/figma/hero/dash-bg.png" alt="" fill sizes="1030px" className="object-cover" />
-          <div className="absolute inset-0 bg-[rgba(226,255,241,0.78)]" />
-          <div className="dot-grid absolute inset-0 opacity-70" />
-          <Clock.Provider value={progress}>
-            <Timeline.Provider value={timeline}>
-              {started && <Stage active={active} ms={ms} />}
-              <AnimatePresence>
-                {started && Overlay && (
-                  <motion.div
-                    key={`${active}-${runId}`}
-                    className="pointer-events-none absolute inset-0"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.35, ease: EASE }}
-                  >
-                    <Overlay ms={ms} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </Timeline.Provider>
-          </Clock.Provider>
-        </div>
+        {scene}
 
         <div className="absolute top-[666px] left-1/2 flex -translate-x-1/2 items-center gap-5">
           <button
@@ -1005,25 +1085,12 @@ export function HeroFlowDemo({ onPausedChange }: { onPausedChange?: (paused: boo
             aria-label={paused ? "Play demo" : "Pause demo"}
             className="flex h-[37px] w-9 items-center justify-center rounded-full border border-[#d9d9d9] shadow-[0_0_4px_rgba(0,0,0,0.33)] transition-transform hover:scale-105"
           >
-            {paused || reduce ? (
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-                <path d="M3 1.5v11l9-5.5z" fill="#0B6B45" />
-              </svg>
-            ) : (
-              <svg width="11" height="13" viewBox="0 0 10.34 12.92" aria-hidden>
-                <path d="M0 0h3.875v12.917H0zM6.458 0h3.875v12.917H6.458z" fill="#0B6B45" />
-              </svg>
-            )}
+            {pauseIcon}
           </button>
           <div className="flex items-center gap-9">
             {TABS.map((t, i) => (
               <button key={t} onClick={() => go(i)} className="flex w-[208.44px] flex-col gap-[7px] text-left">
-                <span className="relative h-[5px] w-full overflow-hidden rounded-[64px] bg-[#cfcfcf]">
-                  <motion.span
-                    className={`absolute inset-0 rounded-[64px] bg-forest ${i < active ? "transition-transform duration-500 ease-out" : ""}`}
-                    style={{ x: i === active ? barX : i < active ? "0%" : "-100%" }}
-                  />
-                </span>
+                {bar(i)}
                 <span className={`text-xs font-semibold transition-colors ${i <= active ? "text-black" : "text-[#767676]"}`}>
                   {t}
                 </span>
