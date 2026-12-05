@@ -3,6 +3,8 @@
  * Lists line up by position with the icons/links in the components, so keep their order.
  */
 export const en = {
+  about: { title: "About us" },
+
   meta: {
     homeTitle: "Qorloop — All your marketplaces. One portal.",
     homeDescription:
@@ -13,6 +15,8 @@ export const en = {
     termsDescription: "The terms for using the Qorloop website and service.",
     securityTitle: "Security — Qorloop",
     securityDescription: "How Qorloop protects your business data.",
+    aboutTitle: "About us — Qorloop",
+    aboutDescription: "About Qorloop, built in Qatar for restaurants, grocery and retail stores.",
   },
 
   lang: { label: "Language", current: "EN" },
@@ -167,8 +171,8 @@ export const en = {
       {
         title: "Company",
         links: [
-          { label: "Contact", href: "/contact" },
-          { label: "Book a demo", href: "/contact" },
+          { label: "Contact us", href: "/contact" },
+          { label: "About us", href: "/about" },
         ],
       },
       {

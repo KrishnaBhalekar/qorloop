@@ -6,6 +6,8 @@ import type { Dict } from "./en";
  * TODO: have a native Arabic speaker review before launch.
  */
 export const ar: Dict = {
+  about: { title: "من نحن" },
+
   meta: {
     homeTitle: "Qorloop — جميع منصاتك. بوابة واحدة.",
     homeDescription:
@@ -16,6 +18,8 @@ export const ar: Dict = {
     termsDescription: "شروط استخدام موقع Qorloop وخدمته.",
     securityTitle: "الأمان — Qorloop",
     securityDescription: "كيف يحمي Qorloop بيانات نشاطك التجاري.",
+    aboutTitle: "من نحن — Qorloop",
+    aboutDescription: "تعرّف على Qorloop، صُنع في قطر للمطاعم ومتاجر البقالة والتجزئة.",
   },
 
   lang: { label: "اللغة", current: "ع" },
@@ -171,7 +175,7 @@ export const ar: Dict = {
         title: "الشركة",
         links: [
           { label: "تواصل معنا", href: "/contact" },
-          { label: "احجز عرضًا توضيحيًا", href: "/contact" },
+          { label: "من نحن", href: "/about" },
         ],
       },
       {
