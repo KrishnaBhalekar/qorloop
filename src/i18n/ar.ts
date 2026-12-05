@@ -170,7 +170,6 @@ export const ar: Dict = {
       {
         title: "الشركة",
         links: [
-          { label: "من نحن", href: "#" },
           { label: "تواصل معنا", href: "/contact" },
           { label: "احجز عرضًا توضيحيًا", href: "/contact" },
         ],
@@ -178,7 +177,6 @@ export const ar: Dict = {
       {
         title: "قانوني",
         links: [
-          { label: "الخصوصية", href: "#" },
           { label: "الشروط والأحكام", href: "/terms" },
           { label: "الأمان", href: "/security" },
         ],

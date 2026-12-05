@@ -167,7 +167,6 @@ export const en = {
       {
         title: "Company",
         links: [
-          { label: "About", href: "#" },
           { label: "Contact", href: "/contact" },
           { label: "Book a demo", href: "/contact" },
         ],
@@ -175,7 +174,6 @@ export const en = {
       {
         title: "Legal",
         links: [
-          { label: "Privacy", href: "#" },
           { label: "Terms", href: "/terms" },
           { label: "Security", href: "/security" },
         ],
